@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Autorizaciones - Secretariado en la internación</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Rol del secretariado en internación, sus tareas administrativas, el manejo de la documentación y la importancia del registro y la comunicación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Responsabilidad del secretariado, el impacto de los errores administrativos y el valor del registro y la documentación en la gestión de la internación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones administrativas reales del secretariado durante la internación, desde el ingreso hasta el alta, destacando controles y consecuencias.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Tareas del secretariado en internación, incluyendo ingreso, seguimiento, cierre administrativo y preparación para facturación.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Secretariado en internación',
+            title: 'Rol general',
+            instruction: 'Explicá cuál es el rol del secretariado durante una internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('organiz')) c++; // organización
+                if (v.includes('registr')) c++; // registro
+                if (v.includes('coordin')) c++; // coordinación
+                if (v.includes('paciente')) c++; // clave 
+                if (v.includes('document')) c++; // documentación (extra)
+                if (v.includes('permanenc')) c++; // permanencia (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en tareas administrativas continuas.',
+            explanation: 'El secretariado en internación cumple un rol clave en la organización administrativa, el registro de información y la coordinación de la documentación durante la permanencia del paciente.'
+        },
+        {
+            type: 'text',
+            badge: 'Función administrativa',
+            title: 'Importancia del registro',
+            instruction: 'Explicá por qué el registro administrativo es fundamental durante la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('registr')) c++; // registro
+                if (v.includes('control')) c++; // control
+                if (v.includes('seguimient')) c++; // seguimiento
+                if (v.includes('evolucion')) c++; // evolución (extra)
+                if (v.includes('respald')) c++; // respalda (extra)
+                if (v.includes('factur')) c++; // facturación (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en continuidad y respaldo.',
+            explanation: 'El registro administrativo permite controlar la evolución del proceso de internación, respalda la atención brindada y asegura un correcto seguimiento y facturación.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Tareas del secretariado',
+            title: 'Internación',
+            instruction: 'Seleccioná tareas propias del secretariado en internación.',
+            items: [
+                { text: 'actualización de datos administrativos', correct: true },
+                { text: 'realización de procedimientos médicos', correct: false },
+                { text: 'registro de ingresos', correct: true },
+                { text: 'control de documentación', correct: true }
+            ],
+            tutor: 'Identificá tareas administrativas.',
+            explanation: 'El secretariado se ocupa de la gestión administrativa, no de tareas clínicas.'
+        },
+        {
+            type: 'text',
+            badge: 'Documentación',
+            title: 'Internación del paciente',
+            instruction: 'Explicá qué tipo de documentación se maneja durante una internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('document')) c++; // documentación
+                if (v.includes('respald')) c++; // respaldo
+                if (v.includes('alta')) c++; // alta
+                if (v.includes('administrativ')) c++; // administrativa (extra)
+                if (v.includes('asistencial')) c++; // asistencial (extra)
+                if (v.includes('ingres')) c++; // ingreso (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en formularios y registros.',
+            explanation: 'Durante la internación se maneja documentación administrativa y asistencial que respalda el ingreso, la permanencia y el alta del paciente.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Registro administrativo',
+            title: 'Internación',
+            instruction: 
+                'Completá las frases.<br><br>' +
+                '1. El secretariado en internación se encarga del __________ administrativo del paciente.<br>' +
+                '2. La correcta __________ de los datos permite un seguimiento ordenado del proceso.',
+            blanks: ['registro', 'carga'],
+            tutor: 'Pensá en anotar y actualizar.',
+            explanation: 'El registro y la carga correcta de datos son funciones centrales del secretariado.'
+        },
+        {
+            type: 'text',
+            badge: 'Organización',
+            title: 'Permanencia del paciente',
+            instruction: 'Explicá cómo contribuye el secretariado a la organización de la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('organiz')) c++; // organización
+                if (v.includes('control')) c++; // control
+                if (v.includes('coordin')) c++; // coordinación
+                if (v.includes('inform')) c++; // información (extra)
+                if (v.includes('registr')) c++; // registros (extra)
+                if (v.includes('proces')) c++; // procesos (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en orden administrativo.',
+            explanation: 'El secretariado organiza la información administrativa, controla registros y colabora en la coordinación de los procesos durante la internación.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Buenas prácticas',
+            title: 'Secretariado en internación',
+            instruction: 'Seleccioná acciones que representen buenas prácticas del secretariado.',
+            items: [
+                { text: 'verificar documentación', correct: true },
+                { text: 'omitir información irrelevante', correct: false },
+                { text: 'registrar datos completos', correct: true },
+                { text: 'actualizar registros', correct: true }
+            ],
+            tutor: 'Las buenas prácticas evitan errores.',
+            explanation: 'Estas acciones aseguran una gestión administrativa correcta.'
+        },
+        {
+            type: 'text',
+            badge: 'Comunicación',
+            title: 'Área administrativa',
+            instruction: 'Explicá por qué la comunicación es importante en el rol del secretariado durante la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('comunic')) c++; // comunicación
+                if (v.includes('coordin')) c++; // coordinación
+                if (v.includes('equip')) c++; // equipo
+                if (v.includes('tarea')) c++; // tareas (extra)
+                if (v.includes('facil')) c++; // facilitar (extra)
+                if (v.includes('conjunt')) c++; // conjunto (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en trabajo conjunto.',
+            explanation: 'La comunicación permite coordinar tareas administrativas y facilitar el trabajo conjunto con otras áreas durante la internación.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Secretariado',
+            title: 'Internación',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'El secretariado realiza procedimientos médicos.', color: 'red' },
+                { text: 'El secretariado cumple funciones administrativas durante la internación.', color: 'green' },
+                { text: 'El registro correcto evita errores administrativos.', color: 'green' }
+            ],
+            tutor: 'Registrar bien es parte del cuidado.',
+            explanation: 'La tarea administrativa impacta directamente en el proceso de internación.'
+        },
+        {
+            type: 'text',
+            badge: 'Importancia',
+            title: 'Rol del secretariado',
+            instruction: 'Explicá por qué el rol del secretariado es clave en el proceso de internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('import')) c++; // importancia
+                if (v.includes('gestion')) c++; // gestión
+                if (v.includes('control')) c++; // control
+                if (v.includes('sosten')) c++; // sostiene (extra)
+                if (v.includes('organiz')) c++; // organización (extra)
+                if (v.includes('respald')) c++; // respalda (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en sostener el proceso.',
+            explanation: 'El rol del secretariado es clave porque sostiene la organización administrativa, respalda la atención y permite un proceso ordenado y facturable.'
+        },
+    ],
+
+    // ===================== ANÁLISIS CRÍTICO =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Gestión administrativa',
+            title: 'Importancia del rol',
+            instruction: 'Explicá por qué el rol del secretariado es clave en la gestión de la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('gestion')) c++; // gestión
+                if (v.includes('organiz')) c++; // organización
+                if (v.includes('control')) c++; // control
+                if (v.includes('inform')) c++; // información (extra)
+                if (v.includes('registr')) c++; // registros (extra)
+                if (v.includes('proces')) c++; // proceso (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en sostener el proceso.',
+            explanation: 'El secretariado es clave porque organiza la información administrativa, controla registros y garantiza la continuidad del proceso de internación.'
+        },
+        {
+            type: 'text',
+            badge: 'Errores administrativos',
+            title: 'Impacto en la internación',
+            instruction: 'Explicá qué consecuencias puede generar un error administrativo durante la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('error')) c++; // error
+                if (v.includes('demor')) c++; // demora
+                if (v.includes('rechaz')) c++; // rechazo
+                if (v.includes('reproces')) c++; // reprocesos (extra)
+                if (v.includes('factur')) c++; // facturación (extra)
+                if (v.includes('afect')) c++; // afectando (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en la facturación.',
+            explanation: 'Los errores administrativos pueden generar demoras, reprocesos y rechazos en la facturación, afectando la gestión institucional.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Consecuencias',
+            title: 'Errores administrativos',
+            instruction: 'Seleccioná consecuencias posibles de errores administrativos en internación.',
+            items: [
+                { text: 'demoras en trámites', correct: true },
+                { text: 'mejor organización', correct: false },
+                { text: 'rechazos de facturación', correct: true },
+                { text: 'reprocesos documentales', correct: true }
+            ],
+            tutor: 'Identificá efectos negativos.',
+            explanation: 'Los errores afectan la eficiencia del proceso administrativo.'
+        },
+        {
+            type: 'text',
+            badge: 'Documentación',
+            title: 'Valor administrativo',
+            instruction: 'Explicá por qué la documentación es fundamental durante la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('document')) c++; // documentación
+                if (v.includes('respald')) c++; // respaldo
+                if (v.includes('control')) c++; // control
+                if (v.includes('etapa')) c++; // etapa (extra)
+                if (v.includes('valid')) c++; // validar (extra)
+                if (v.includes('interna')) c++; // internación (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en validar procesos.',
+            explanation: 'La documentación respalda cada etapa de la internación y permite validar administrativamente las acciones realizadas.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Registro',
+            title: 'Control administrativo',
+            instruction: 
+                'Completá las frases.<br><br>' +
+                '1. La correcta __________ de los datos evita errores administrativos.<br>' +
+                '2. La falta de __________ puede generar rechazos en la facturación.',
+            blanks: ['carga', 'documentacion'],
+            tutor: 'Pensá en completar y respaldar.',
+            explanation: 'El registro completo y la documentación adecuada garantizan un proceso válido.'
+        },
+        {
+            type: 'text',
+            badge: 'Responsabilidad',
+            title: 'Secretariado',
+            instruction: 'Explicá cuál es la responsabilidad del secretariado durante la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('responsab')) c++; // responsabilidad
+                if (v.includes('control')) c++; // control
+                if (v.includes('registr')) c++; // registro
+                if (v.includes('actualiz')) c++; // actualizados (extra)
+                if (v.includes('colabor')) c++; // colaborar (extra)
+                if (v.includes('document')) c++; // documentación (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en seguimiento continuo.',
+            explanation: 'El secretariado es responsable de mantener registros actualizados, controlar documentación y colaborar con la organización administrativa.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Buenas prácticas',
+            title: 'Internación',
+            instruction: 'Seleccioná acciones que correspondan a buenas prácticas del secretariado.',
+            items: [
+                { text: 'comunicar irregularidades', correct: true },
+                { text: 'omitir controles', correct: false },
+                { text: 'verificar documentación', correct: true },
+                { text: 'actualizar registros', correct: true }
+            ],
+            tutor: 'Las omisiones generan errores.',
+            explanation: 'Las buenas prácticas previenen problemas administrativos.'
+        },
+        {
+            type: 'text',
+            badge: 'Alta administrativa',
+            title: 'Importancia del cierre',
+            instruction: 'Explicá por qué el cierre administrativo es tan importante como el ingreso.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('cierre')) c++; // cierre
+                if (v.includes('factur')) c++; // facturación
+                if (v.includes('control')) c++; // control
+                if (v.includes('orden')) c++; // ordena (extra)
+                if (v.includes('final')) c++; // final (extra)
+                if (v.includes('habilit')) c++; // habilita (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en finalizar el proceso.',
+            explanation: 'El cierre administrativo ordena la documentación final y habilita la facturación de la internación.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Secretariado',
+            title: 'Gestión administrativa',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'Los errores administrativos no tienen consecuencias.', color: 'red' },
+                { text: 'El registro correcto facilita la facturación.', color: 'green' },
+                { text: 'El secretariado acompaña todo el proceso de internación.', color: 'green' }
+            ],
+            tutor: 'Registrar bien evita volver atrás.',
+            explanation: 'La gestión administrativa impacta directamente en la eficiencia del proceso.'
+        },
+        {
+            type: 'text',
+            badge: 'Análisis crítico',
+            title: 'Rol administrativo',
+            instruction: 'Explicá por qué el rol administrativo del secretariado impacta en todo el sistema de salud.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('impact')) c++; // impacto
+                if (v.includes('sistem')) c++; // sistema
+                if (v.includes('gestion')) c++; // gestión
+                if (v.includes('sosten')) c++; // sostiene (extra)
+                if (v.includes('organiz')) c++; // organización (extra)
+                if (v.includes('continu')) c++; // continuidad (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en el conjunto.',
+            explanation: 'El rol administrativo del secretariado impacta en todo el sistema porque sostiene la organización, la facturación y la continuidad de la atención.'
+        },
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Escenario de ingreso',
+            title: 'Admisión administrativa',
+            instruction: 'Describí qué acciones administrativas debe realizar el secretariado al ingreso de un paciente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('admision')) c++; // admisión
+                if (v.includes('registr')) c++; // registro
+                if (v.includes('document')) c++; // documentación
+                if (v.includes('verific')) c++; // verificar (extra)
+                if (v.includes('identid')) c++; // identidad (extra)
+                if (v.includes('cobertur')) c++; // cobertura (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en el primer control.',
+            explanation: 'Debe verificar identidad, documentación, cobertura y registrar correctamente el ingreso del paciente.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Admisión',
+            title: 'Controles iniciales',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'El registro del ingreso puede omitirse si el paciente ya está internado.', color: 'red' },
+                { text: 'La verificación de documentación es parte del ingreso administrativo.', color: 'green' },
+                { text: 'Un ingreso bien registrado evita errores posteriores.', color: 'green' }
+            ],
+            tutor: 'El orden comienza al ingresar.',
+            explanation: 'Los controles iniciales garantizan un proceso ordenado.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario de error',
+            title: 'Registro incompleto',
+            instruction: 'Explicá qué consecuencias administrativas puede tener un registro incompleto.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('error')) c++; // error
+                if (v.includes('reproces')) c++; // reproceso
+                if (v.includes('rechaz')) c++; // rechazo
+                if (v.includes('demor')) c++; // demoras (extra)
+                if (v.includes('factur')) c++; // facturación (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en volver a hacer tareas.',
+            explanation: 'Puede generar reprocesos, demoras y rechazos en la facturación de la internación.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Verificación',
+            title: 'Ingreso válido',
+            instruction: 'Seleccioná elementos que deben controlarse para validar un ingreso.',
+            items: [
+                { text: 'cobertura médica', correct: true },
+                { text: 'resultado clínico', correct: false },
+                { text: 'documento de identidad', correct: true },
+                { text: 'registro de ingreso', correct: true }
+            ],
+            tutor: 'Buscá respaldo administrativo.',
+            explanation: 'Estos elementos validan administrativamente el ingreso.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario operativo',
+            title: 'Seguimiento diario',
+            instruction: 'Describí cómo debe realizarse el seguimiento administrativo durante la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('seguimient')) c++; // seguimiento
+                if (v.includes('registr')) c++; // registro
+                if (v.includes('control')) c++; // control
+                if (v.includes('actualiz')) c++; // actualizar (extra)
+                if (v.includes('document')) c++; // documentación (extra)
+                if (v.includes('comunic')) c++; // comunicar (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en continuidad.',
+            explanation: 'Debe actualizar registros, controlar documentación y comunicar novedades administrativas.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Seguimiento',
+            title: 'Registro diario',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La falta de seguimiento no impacta en la gestión.', color: 'red' },
+                { text: 'Actualizar registros es parte del seguimiento administrativo.', color: 'green' },
+                { text: 'El seguimiento administrativo acompaña la internación.', color: 'green' }
+            ],
+            tutor: 'Seguir el proceso evita errores.',
+            explanation: 'El seguimiento garantiza continuidad y control.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario de alta',
+            title: 'Cierre administrativo',
+            instruction: 'Explicá por qué el cierre administrativo es una etapa crítica.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('cierre')) c++; // cierre
+                if (v.includes('factur')) c++; // facturación
+                if (v.includes('control')) c++; // control
+                if (v.includes('orden')) c++; // ordena (extra)
+                if (v.includes('document')) c++; // documentación (extra)
+                if (v.includes('habilit')) c++; // habilita (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en el final del proceso.',
+            explanation: 'El cierre ordena la documentación final y habilita la facturación correcta.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Alta administrativa',
+            title: 'Acciones necesarias',
+            instruction: 'Seleccioná acciones necesarias para un alta correcta.',
+            items: [
+                { text: 'registrar fecha de egreso', correct: true },
+                { text: 'omitir controles', correct: false },
+                { text: 'preparar facturación', correct: true },
+                { text: 'verificar documentación', correct: true }
+            ],
+            tutor: 'El cierre también se controla.',
+            explanation: 'Un alta correcta evita rechazos posteriores.'
+        },
+        {
+            type: 'text',
+            badge: 'Escenario crítico',
+            title: 'Impacto del error',
+            instruction: 'Explicá cómo impactan los errores administrativos en el proceso de internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('impact')) c++; // impacto
+                if (v.includes('gestion')) c++; // gestión
+                if (v.includes('factur')) c++; // facturación
+                if (v.includes('demor')) c++; // demoras (extra)
+                if (v.includes('reproces')) c++; // reprocesos (extra)
+                if (v.includes('rechaz')) c++; // rechazos (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en consecuencias.',
+            explanation: 'Generan demoras, reprocesos y rechazos en la facturación.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión administrativa',
+            title: 'Proceso completo',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'Los errores administrativos solo afectan al secretariado.', color: 'red' },
+                { text: 'La gestión administrativa acompaña toda la internación.', color: 'green' },
+                { text: 'Un proceso ordenado mejora la eficiencia institucional.', color: 'green' }
+            ],
+            tutor: 'La internación también se gestiona.',
+            explanation: 'La gestión administrativa impacta en todo el sistema.'
+        },
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Ingreso',
+            title: 'Controles administrativos',
+            instruction: 'Seleccioná acciones correctas al ingreso del paciente.',
+            items: [
+                { text: 'controlar cobertura', correct: true },
+                { text: 'omitir documentación', correct: false },
+                { text: 'registrar ingreso', correct: true },
+                { text: 'verificar identidad', correct: true }
+            ],
+            tutor: 'Todo ingreso se registra.',
+            explanation: 'Estos pasos validan el proceso.'
+        },
+        {
+            type: 'text',
+            badge: 'Registro',
+            title: 'Carga administrativa',
+            instruction: 'Explicá cómo debe realizarse la carga administrativa del paciente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('carg')) c++; // carga
+                if (v.includes('dat')) c++; // datos
+                if (v.includes('control')) c++; // control
+                if (v.includes('complet')) c++; // completa (extra)
+                if (v.includes('precis')) c++; // precisa (extra)
+                if (v.includes('actualiz')) c++; // actualizada (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en precisión.',
+            explanation: 'Debe ser completa, precisa y actualizada.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Validez',
+            title: 'Registro administrativo',
+            instruction: 
+                'Completá las frases.<br><br>' +
+                '1. La correcta __________ de datos evita errores.<br>' +
+                '2. La falta de __________ puede generar rechazos.',
+            blanks: ['carga', 'documentacion'],
+            tutor: 'Pensá en respaldo.',
+            explanation: 'La carga y la documentación sostienen el proceso.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Buenas prácticas',
+            title: 'Secretariado',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La documentación no influye en la facturación.', color: 'red' },
+                { text: 'Registrar correctamente reduce errores administrativos.', color: 'green' },
+                { text: 'El control administrativo acompaña toda la internación.', color: 'green' }
+            ],
+            tutor: 'Registrar bien es gestionar bien.',
+            explanation: 'Las buenas prácticas aseguran eficiencia.'
+        },
+        {
+            type: 'text',
+            badge: 'Seguimiento',
+            title: 'Permanencia del paciente',
+            instruction: 'Explicá por qué es importante el seguimiento administrativo diario.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('seguimient')) c++; // seguimiento
+                if (v.includes('control')) c++; // control
+                if (v.includes('gestion')) c++; // gestión
+                if (v.includes('manten')) c++; // mantener (extra)
+                if (v.includes('actualiz')) c++; // actualizado (extra)
+                if (v.includes('omision')) c++; // omisiones (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en continuidad.',
+            explanation: 'Permite mantener el proceso actualizado y evitar omisiones.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Buenas prácticas',
+            title: 'Durante la internación',
+            instruction: 'Seleccioná acciones correctas durante la internación.',
+            items: [
+                { text: 'verificar documentación', correct: true },
+                { text: 'omitir controles', correct: false },
+                { text: 'comunicar novedades', correct: true },
+                { text: 'actualizar registros', correct: true }
+            ],
+            tutor: 'El proceso continúa.',
+            explanation: 'Estas acciones sostienen el orden administrativo.'
+        },
+        {
+            type: 'text',
+            badge: 'Cierre',
+            title: 'Alta administrativa',
+            instruction: 'Explicá qué debe verificarse antes del alta administrativa.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('cierre')) c++; // cierre
+                if (v.includes('control')) c++; // control
+                if (v.includes('factur')) c++; // facturación
+                if (v.includes('document')) c++; // documentación (extra)
+                if (v.includes('complet')) c++; // completa (extra)
+                if (v.includes('registr')) c++; // registros (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en el final.',
+            explanation: 'Documentación completa, registros correctos y condiciones para facturar.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Alta',
+            title: 'Cierre correcto',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'El alta puede otorgarse sin revisar documentación.', color: 'red' },
+                { text: 'El alta administrativa habilita la facturación.', color: 'green' },
+                { text: 'Un cierre correcto evita rechazos.', color: 'green' }
+            ],
+            tutor: 'Cerrar bien es facturar bien.',
+            explanation: 'El cierre ordenado es clave.'
+        },
+        {
+            type: 'text',
+            badge: 'Impacto',
+            title: 'Errores administrativos',
+            instruction: 'Explicá el impacto de los errores administrativos en la internación.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('impact')) c++; // impacto
+                if (v.includes('demor')) c++; // demora
+                if (v.includes('rechaz')) c++; // rechazo
+                if (v.includes('reproces')) c++; // reprocesos (extra)
+                if (v.includes('consecuenc')) c++; // consecuencias (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en consecuencias.',
+            explanation: 'Generan demoras, reprocesos y rechazos.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Cierre completo',
+            title: 'Internación',
+            instruction: 'Seleccioná criterios correctos de cierre.',
+            items: [
+                { text: 'registros actualizados', correct: true },
+                { text: 'omitir controles', correct: false },
+                { text: 'facturación preparada', correct: true },
+                { text: 'documentación completa', correct: true }
+            ],
+            tutor: 'El cierre es integral.',
+            explanation: 'Un cierre completo asegura gestión correcta.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
